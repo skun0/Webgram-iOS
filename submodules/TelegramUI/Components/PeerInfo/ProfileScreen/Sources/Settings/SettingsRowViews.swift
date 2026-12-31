@@ -254,6 +254,11 @@ enum SettingsRowBuilder {
                 sections.append(ProfileSectionStackView.Section(id: "settings.\(section.rawValue)", header: nil, rows: cardRows, footer: nil))
             }
         }
+        // Webgram's app-specific menu entries. They are intentionally inert until their features are implemented.
+        let webgramRows = ["Chats", "Contacts", "Notifications", "Appearance", "Privacy", "About Webgram"].map { title in
+            ProfileInfoCardView.Row(id: "webgram.\(title)", label: "", value: NSAttributedString(string: title, font: Font.regular(c.fontSize), textColor: c.colors.value), accessibilityLabel: "\(title), coming soon")
+        }
+        sections.append(ProfileSectionStackView.Section(id: "webgram.menu", header: "Webgram", rows: webgramRows, footer: .comment(NSAttributedString(string: "Webgram by skun0 · GPL 3.0 License", font: Font.regular(c.fontSize - 1.0), textColor: c.colors.label), icon: nil)))
         return SettingsCardRows(sections: sections, actions: actions, accountMenus: accountMenus)
     }
 }
